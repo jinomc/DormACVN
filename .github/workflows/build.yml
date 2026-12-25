@@ -24,6 +24,8 @@ jobs:
             exit 1
           fi
           echo "dir=$(dirname "$f")" >> "$GITHUB_OUTPUT"
+      - name: Sua loi import
+        run: sed -i 's/io.papermc.paper.event.block.BlockDamageAbortEvent/org.bukkit.event.block.BlockDamageAbortEvent/' "${{ steps.src.outputs.dir }}/src/main/java/vn/dorm/anticheat/listener/CoreListener.java"
       - run: gradle -p "${{ steps.src.outputs.dir }}" build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
